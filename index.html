@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff6fae">
+<title>Happy Birthday Manushi ❤️</title>
+<style>
+:root{--pink:#ff5fa2;--deep:#a51d65;--pale:#fff0f7;--ink:#57213d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(145deg,#ffe3f0,#fff8fc 55%,#ffd5e9);min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding:28px 16px 40px;align-items:center;justify-content:center;text-align:center;position:relative}
+.screen.active{display:flex;animation:fade .65s ease}
+.panel{width:min(100%,680px);padding:clamp(22px,5vw,42px);border:1px solid #ffffffc9;border-radius:30px;background:#ffffffd9;box-shadow:0 18px 55px #a51d6520;backdrop-filter:blur(10px);position:relative;z-index:2}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.08;margin:12px 0;color:var(--deep)}
+h2{font-size:clamp(1.45rem,5vw,2.4rem);margin:10px 0 18px;color:var(--deep)}
+p{line-height:1.65}
+.small{font-size:.95rem;color:#88536e}
+button,.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(100deg,#ff5fa2,#d63384);color:white;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 9px 22px #d6338440;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7e2c9d;outline-offset:3px}
+button.secondary{background:#fff;color:var(--deep);border:1px solid #f3a5c9;box-shadow:none}
+.hero-photo{width:min(70vw,260px);height:300px;object-fit:cover;object-position:center 25%;border-radius:25px;border:6px solid white;box-shadow:0 12px 35px #a51d6530}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.person{border:2px solid #ffd0e5;background:#fff7fb;border-radius:22px;padding:12px;cursor:pointer;transition:.2s}
+.person.selected{border-color:#d63384;box-shadow:0 0 0 4px #ffb4d5}
+.person img{width:100%;height:230px;object-fit:cover;object-position:center 25%;border-radius:15px}
+.person strong{display:block;font-size:1.2rem;margin-top:9px}
+.question{text-align:left;padding:17px;margin:13px 0;border-radius:18px;background:#fff7fb;border:1px solid #f8c8df}
+.question label{display:block;font-weight:750;margin-bottom:10px}
+.options{display:flex;flex-wrap:wrap;gap:9px}
+.choice{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #efb6d2;border-radius:999px;background:white;font-size:.95rem}
+input[type=radio],input[type=checkbox]{accent-color:#d63384;width:17px;height:17px}
+select,input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #e7a9c8;background:white;color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:#d63384}
+.range-line{display:flex;justify-content:space-between;font-weight:800;color:var(--deep)}
+.progress{height:7px;background:#f7c7df;border-radius:20px;overflow:hidden;margin:0 auto 22px;max-width:360px}
+.progress span{display:block;height:100%;width:0;background:var(--pink);transition:width .4s}
+.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:floatUp linear forwards;color:#ff5fa2;opacity:.8}
+.count{font-size:clamp(5rem,22vw,9rem);font-weight:950;color:#d63384;text-shadow:0 7px 0 #ffc4df;animation:pop .7s ease}
+.flash{animation:flash .7s ease}
+.boom{font-size:4rem;animation:boom .7s ease}
+.footer{margin-top:22px;font-size:.85rem;color:#98647d}
+.hidden{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}75%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes boom{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes flash{0%,100%{filter:none}35%{filter:brightness(1.8)}}
+@media(max-width:480px){.photo-grid{gap:10px}.person img{height:185px}.panel{padding:22px 16px}.screen{padding:18px 12px 30px}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div style="font-size:3rem">🎀💗🎁</div>
+  <p class="small">A little surprise made with love</p>
+  <h1>Hey, Manushi! 💕</h1>
+  <p>Someone special has prepared a little birthday surprise just for you.</p>
+  <p>Are you ready to open your gift?</p>
+  <button onclick="go('countdown')">Open Your Surprise 💝</button>
+  <div class="footer">Made with love by Rupesh Sharma</div>
+ </div>
+</section>
+
+<section class="screen" id="countdown">
+ <div class="panel" id="countPanel">
+  <p class="small">Get ready for your special moment...</p>
+  <div class="count" id="countNumber">5</div>
+  <p>Something lovely is coming! ✨</p>
+ </div>
+</section>
+
+<section class="screen" id="birthday">
+ <div class="panel">
+  <div class="boom">💥🎉💗</div>
+  <img class="hero-photo" src="assets/manushi_portrait.jpg" alt="Manushi">
+  <h1 class="flash">Happy Birthday to You,<br>Dear Buhari MANUSHI! ❤️</h1>
+  <p>May your days be full of happiness, laughter, good health and beautiful memories. Keep smiling always! 🌸</p>
+  <button onclick="go('choose')">Next Surprise ➜</button>
+ </div>
+</section>
+
+<section class="screen" id="choose">
+ <div class="panel">
+  <div class="progress"><span style="width:25%"></span></div>
+  <h2>Choose One ❤️</h2>
+  <p>आज तपाईंको मनको सबैभन्दा प्यारो को हो?</p>
+  <div class="photo-grid">
+   <div class="person" id="binayCard" onclick="selectPerson('binay')">
+    <img src="assets/couple1.jpg" alt="Binay and Manushi">
+    <strong>Binay ❤️</strong><span class="small">Your Husband</span>
+   </div>
+   <div class="person" id="sonCard" onclick="selectPerson('son')">
+    <img src="assets/riyansh.jpg" alt="Riyansh">
+    <strong>Riyansh 👶</strong><span class="small">Your Son</span>
+   </div>
+  </div>
+  <p class="small">तलको फोटो छानेर Next थिच्नुहोस्।</p>
+  <button onclick="openQuestions()">Next ➜</button>
+ </div>
+</section>
+
+<section class="screen" id="questions">
+ <div class="panel">
+  <div class="progress"><span style="width:55%"></span></div>
+  <h2 id="questionTitle">A Few Lovely Questions 💗</h2>
+  <form id="answerForm">
+   <div id="husbandQuestions" class="hidden">
+    <div class="question"><label>१. के तपाईं आफ्नो श्रीमान्सँग खुसी हुनुहुन्छ?</label><div class="options"><label class="choice"><input type="radio" name="happy" value="हो" required> हो</label><label class="choice"><input type="radio" name="happy" value="होइन"> होइन</label></div></div>
+    <div class="question"><label>२. के बिनय एक असल श्रीमान् हुनुहुन्छ?</label><div class="options"><label class="choice"><input type="radio" name="good_husband" value="हो" required> हो</label><label class="choice"><input type="radio" name="good_husband" value="होइन"> होइन</label></div></div>
+    <div class="question"><label>३. तपाईं बिनयबाट कस्तो उपहारको अपेक्षा गर्नुहुन्छ?</label><select name="expected_gift" required><option value="">एउटा छान्नुहोस्</option><option>सुन / गहना</option><option>नयाँ कपडा</option><option>घुम्न जाने सरप्राइज</option><option>रोमान्टिक सरप्राइज</option><option>माया र समय</option><option>अन्य</option></select></div>
+    <div class="question"><label>४. तपाईं आफ्नो श्रीमान्लाई कति माया गर्नुहुन्छ?</label><div class="range-line"><span>०%</span><output id="loveValue">100%</output></div><input type="range" name="love_percent" min="0" max="100" value="100" oninput="loveValue.value=this.value+'%'"><div class="small">आफ्नो माया प्रतिशत छान्नुहोस् 💞</div></div>
+   </div>
+   <div id="sonQuestions" class="hidden">
+    <div class="question"><label>१. के रियान्श तपाईंको जीवन हो?</label><div class="options"><label class="choice"><input type="radio" name="son_life" value="हो" required> हो</label><label class="choice"><input type="radio" name="son_life" value="होइन"> होइन</label></div></div>
+    <div class="question"><label>२. के तपाईं रियान्शका लागि विशेष हुनुहुन्छ?</label><div class="options"><label class="choice"><input type="radio" name="special_mom" value="हो" required> हो</label><label class="choice"><input type="radio" name="special_mom" value="होइन"> होइन</label></div></div>
+    <div class="question"><label>३. भविष्यमा तपाईं आफ्नो छोराबाट के चाहनुहुन्छ?</label><select name="son_future" required><option value="">एउटा छान्नुहोस्</option><option>असल र इमानदार मान्छे बनोस्</option><option>पढाइमा सफल बनोस्</option><option>सधैं माया र सम्मान गरोस्</option><option>खुसी र स्वस्थ रहोस्</option><option>यी सबै ❤️</option></select></div>
+   </div>
+   <p class="small">तपाईंले छानेका उत्तरहरू Rupesh Sharma लाई इमेल गरिनेछन्।</p>
+   <button type="submit">Next ➜</button>
+  </form>
+ </div>
+</section>
+
+<section class="screen" id="delivery">
+ <div class="panel">
+  <div class="boom">📦💌</div>
+  <h2>Your Gift Is on Its Way!</h2>
+  <p>तपाईंको उत्तर र उपहारको अर्डर Rupesh Sharma बाट पठाइँदैछ।</p>
+  <p class="small" id="mailStatus">Sending your answers...</p>
+  <button id="sendContinue" class="hidden" onclick="go('final')">Continue to Your Gift ➜</button>
+  <button id="retrySend" class="secondary hidden" onclick="sendAnswers()">Try Sending Again</button>
+  <div class="footer">From: Rupesh Sharma · rupeshsharma4580@gmail.com</div>
+ </div>
+</section>
+
+<section class="screen" id="final">
+ <div class="panel" id="finalPanel">
+  <div class="boom">🎁✨💖</div>
+  <h2>One Last Surprise, Manushi!</h2>
+  <p>तपाईंको उपहार केही सेकेन्डमै खुल्दैछ...</p>
+  <div class="count" id="giftCount">10</div>
+ </div>
+</section>
+
+<section class="screen" id="reveal">
+ <div class="panel">
+  <div class="boom">🎉🎊❤️</div>
+  <h2>Once Again, Happy Birthday Buhari!</h2>
+  <img class="hero-photo" src="assets/binay_gift.jpg" alt="Binay">
+  <h1>That's Your Gift! 🎁</h1>
+  <p><strong>मैले मेरो भाइ Binay लाई तपाईंलाई उपहार दिएको छु! 😂❤️</strong></p>
+  <p>Enjoy your gift, Manushi! सधैं खुसी रहनुहोस्, एकअर्कालाई माया गर्नुहोस् र मुस्कुराइरहनुहोस्।</p>
+  <p>With lots of love,<br><strong>Rupesh Sharma ❤️</strong></p>
+  <div class="footer">The End · But the memories continue 💗</div>
+ </div>
+</section>
+
+<script>
+const FORMSUBMIT_EMAIL = "rupeshsharma4580@gmail.com";
+let selectedPerson = "";
+let answers = {};
+let sent = false;
+
+function go(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function makeHearts(){
+ const el=document.createElement("span"); el.className="heart"; el.textContent=["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+"vw"; el.style.fontSize=(16+Math.random()*25)+"px"; el.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(el); setTimeout(()=>el.remove(),10500);
+}
+setInterval(makeHearts,550);
+function startCountdown(){
+ go("countdown"); let n=5; const number=document.getElementById("countNumber"); number.textContent=n;
+ const timer=setInterval(()=>{n--; if(n>0){number.textContent=n;number.style.animation="none";void number.offsetWidth;number.style.animation="pop .7s ease";}
+ else{clearInterval(timer);document.getElementById("countPanel").classList.add("flash");go("birthday");}},1000);
+}
+document.querySelector("#welcome button").onclick=startCountdown;
+
+function selectPerson(person){
+ selectedPerson=person;
+ document.getElementById("binayCard").classList.toggle("selected",person==="binay");
+ document.getElementById("sonCard").classList.toggle("selected",person==="son");
+}
+function openQuestions(){
+ if(!selectedPerson){alert("कृपया Binay वा Riyansh मध्ये एक छान्नुहोस्।");return;}
+ const husband=document.getElementById("husbandQuestions");
+ const son=document.getElementById("sonQuestions");
+ husband.classList.toggle("hidden",selectedPerson!=="binay");
+ son.classList.toggle("hidden",selectedPerson!=="son");
+ husband.querySelectorAll("input,select").forEach(el=>el.disabled=selectedPerson!=="binay");
+ son.querySelectorAll("input,select").forEach(el=>el.disabled=selectedPerson!=="son");
+ document.getElementById("questionTitle").textContent=selectedPerson==="binay"?"Binay का लागि केही प्रश्न ❤️":"Riyansh का लागि केही प्रश्न 👶";
+ go("questions");
+}
+document.getElementById("answerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const form=new FormData(e.target); answers={selected: selectedPerson==="binay"?"Binay (Husband)":"Riyansh (Son)"};
+ for(const [k,v] of form.entries()) answers[k]=v;
+ go("delivery"); sendAnswers();
+});
+async function sendAnswers(){
+ const status=document.getElementById("mailStatus");
+ const cont=document.getElementById("sendContinue");
+ const retry=document.getElementById("retrySend");
+ status.textContent="Sending your answers securely by email...";
+ cont.classList.add("hidden"); retry.classList.add("hidden");
+ try{
+  const payload={...answers,_subject:"Manushi Birthday Surprise - Answers",_template:"table",_captcha:"false"};
+  const res=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(FORMSUBMIT_EMAIL),{
+   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)
+  });
+  const data=await res.json();
+  if(res.ok && (data.success===true || data.success==="true")){
+   sent=true;status.textContent="Your answers have been submitted! 💌";cont.classList.remove("hidden");
+  }else{
+   status.textContent="Email service needs activation or could not send. Please try again after activating FormSubmit from your inbox.";
+   retry.classList.remove("hidden");cont.classList.remove("hidden");
+  }
+ }catch(err){
+  status.textContent="Could not connect to the email service. Check your internet and try again.";
+  retry.classList.remove("hidden");cont.classList.remove("hidden");
+ }
+}
+document.getElementById("sendContinue").addEventListener("click",()=>{});
+document.getElementById("sendContinue").onclick=()=>startGiftCountdown();
+function startGiftCountdown(){
+ go("final");let n=10;const el=document.getElementById("giftCount");el.textContent=n;
+ const t=setInterval(()=>{n--;if(n>0){el.textContent=n;el.style.animation="none";void el.offsetWidth;el.style.animation="pop .7s ease";}
+ else{clearInterval(t);go("reveal");}},1000);
+}
+</script>
+</body>
+</html>
